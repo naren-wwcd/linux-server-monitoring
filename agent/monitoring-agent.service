@@ -1,0 +1,15 @@
+[Unit]
+Description=Linux Server Monitoring Agent
+After=network.target
+
+[Service]
+Type=simple
+User=nobody
+WorkingDirectory=/opt/monitoring-agent
+Environment="API_URL=http://localhost:8080/api/metrics"
+ExecStart=/opt/monitoring-agent/.venv/bin/python /opt/monitoring-agent/agent.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
